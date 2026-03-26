@@ -1,0 +1,53 @@
+.mascotContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.sprite {
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+  position: relative;
+}
+
+/* CSS pixel art mascot - a cute health guardian cat */
+.pixelArt {
+  width: 64px;
+  height: 64px;
+  position: relative;
+}
+
+.statusText {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-xs);
+  text-align: center;
+  padding: 2px 8px;
+}
+
+/* State-based styling */
+.idle .pixelArt { animation: pixel-float 3s steps(4) infinite; }
+.idle .statusText { color: var(--pixel-text-dim); }
+
+.happy .pixelArt { animation: pixel-bounce 0.6s steps(2) infinite; }
+.happy .statusText { color: var(--pixel-success-light); }
+
+.warning .pixelArt { animation: pixel-shake 0.5s step-end 2; }
+.warning .statusText { color: var(--pixel-warning-light); }
+
+.slouching .pixelArt { animation: pixel-flash 1s step-end infinite; }
+.slouching .statusText { color: var(--pixel-danger-light); }
+
+.exercising .pixelArt { animation: pixel-bounce 0.4s steps(2) infinite; }
+.exercising .statusText { color: var(--pixel-primary-bright); }
+
+.sleeping .pixelArt { opacity: 0.5; }
+.sleeping .statusText { color: var(--pixel-text-dim); }
+
+/* Pixel art canvas */
+.mascotCanvas {
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+}

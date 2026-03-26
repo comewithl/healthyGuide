@@ -1,0 +1,66 @@
+.cameraPreview {
+  position: relative;
+  background-color: var(--pixel-bg);
+  overflow: hidden;
+  box-shadow:
+    inset 2px 2px 0px rgba(0, 0, 0, 0.5),
+    inset -2px -2px 0px rgba(255, 255, 255, 0.05);
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  transform: scaleX(-1); /* Mirror for selfie view */
+}
+
+.placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--pixel-text-dim);
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-xs);
+  text-align: center;
+  padding: 16px;
+}
+
+.cameraIcon {
+  font-size: var(--font-size-2xl);
+  opacity: 0.5;
+}
+
+.statusDot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+}
+
+.active {
+  background-color: var(--pixel-success);
+  animation: pixel-pulse 2s steps(2) infinite;
+}
+
+.inactive {
+  background-color: var(--pixel-danger);
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pixelFilter {
+  filter: contrast(1.1) brightness(0.95);
+}

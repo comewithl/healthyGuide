@@ -1,0 +1,55 @@
+.healthBar {
+  width: 100%;
+  height: 16px;
+  background-color: var(--pixel-bg);
+  position: relative;
+  box-shadow:
+    inset 2px 2px 0px rgba(0, 0, 0, 0.3),
+    inset -1px -1px 0px rgba(255, 255, 255, 0.05);
+}
+
+.fill {
+  height: 100%;
+  transition: width 0.1s steps(10);
+  image-rendering: pixelated;
+}
+
+.good {
+  background-color: var(--pixel-success);
+  box-shadow: inset 0 -2px 0px var(--pixel-success-light);
+}
+
+.warning {
+  background-color: var(--pixel-warning);
+  box-shadow: inset 0 -2px 0px var(--pixel-warning-light);
+}
+
+.poor {
+  background-color: var(--pixel-danger);
+  box-shadow: inset 0 -2px 0px var(--pixel-danger-light);
+  animation: pixel-flash 1s step-end infinite;
+}
+
+.label {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  transform: translateY(-50%);
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-xs);
+  color: var(--pixel-text-bright);
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.8);
+  z-index: 2;
+}
+
+.value {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-xs);
+  color: var(--pixel-text-bright);
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.8);
+  z-index: 2;
+}

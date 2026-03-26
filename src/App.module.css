@@ -1,0 +1,67 @@
+.app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--pixel-bg);
+}
+
+/* Navigation bar */
+.navBar {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px;
+  background-color: var(--pixel-surface);
+  border-bottom: 2px solid var(--pixel-bg);
+  flex-shrink: 0;
+}
+
+.navItem {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-xs);
+  color: var(--pixel-text-dim);
+  background: none;
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.navItem:hover {
+  color: var(--pixel-text);
+  background-color: var(--pixel-bg);
+}
+
+.navItemActive {
+  color: var(--pixel-primary-bright);
+  background-color: var(--pixel-bg);
+  box-shadow: inset 0 -2px 0 0 var(--pixel-primary);
+}
+
+/* Page container */
+.pageContainer {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Title bar area */
+.titleBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  background-color: var(--pixel-surface);
+  border-bottom: 2px solid var(--pixel-primary);
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+.titleText {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-xs);
+  color: var(--pixel-primary-bright);
+  text-shadow: 0 0 4px rgba(139, 172, 15, 0.3);
+  letter-spacing: 2px;
+}

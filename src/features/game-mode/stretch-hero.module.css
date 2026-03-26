@@ -1,0 +1,85 @@
+.stretchHero {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px;
+  gap: 12px;
+  align-items: center;
+}
+
+.gameHeader {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+}
+
+.gameTitle {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-lg);
+  color: var(--pixel-primary-bright);
+}
+
+.canvas {
+  width: 100%;
+  max-width: 400px;
+  height: 300px;
+  background-color: var(--pixel-bg);
+  image-rendering: pixelated;
+  box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.3);
+}
+
+.commandDisplay {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-2xl);
+  color: var(--pixel-primary-bright);
+  text-shadow: 0 0 8px rgba(139, 172, 15, 0.5);
+  text-align: center;
+  min-height: 40px;
+  animation: pixel-pulse 1s steps(2) infinite;
+}
+
+.scoreRow {
+  display: flex;
+  gap: 24px;
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-sm);
+  color: var(--pixel-text);
+}
+
+.comboText {
+  color: var(--pixel-primary-bright);
+}
+
+.progressBar {
+  width: 100%;
+  max-width: 400px;
+}
+
+.resultScreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+.resultTitle {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-xl);
+  color: var(--pixel-primary-bright);
+}
+
+.resultScore {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-3xl);
+  color: var(--pixel-text-bright);
+  text-shadow: 0 0 12px rgba(139, 172, 15, 0.5);
+}
+
+.resultXp {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-sm);
+  color: var(--pixel-primary);
+}

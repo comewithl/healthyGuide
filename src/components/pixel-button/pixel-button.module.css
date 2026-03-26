@@ -1,0 +1,80 @@
+.pixelButton {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-sm);
+  color: var(--pixel-bg);
+  background-color: var(--pixel-primary);
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  position: relative;
+  image-rendering: pixelated;
+
+  /* Pixel border effect */
+  box-shadow:
+    inset -2px -2px 0px var(--gb-dark),
+    inset 2px 2px 0px var(--pixel-primary-bright),
+    4px 4px 0px rgba(0, 0, 0, 0.4);
+}
+
+.pixelButton:hover {
+  background-color: var(--pixel-primary-bright);
+  filter: brightness(1.1);
+}
+
+.pixelButton:active {
+  box-shadow:
+    inset 2px 2px 0px var(--gb-dark),
+    inset -2px -2px 0px var(--pixel-primary-bright),
+    2px 2px 0px rgba(0, 0, 0, 0.4);
+  transform: translate(2px, 2px);
+}
+
+.pixelButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.5);
+}
+
+/* Variants */
+.danger {
+  background-color: var(--pixel-danger);
+  color: var(--pixel-text-bright);
+  box-shadow:
+    inset -2px -2px 0px #6b0000,
+    inset 2px 2px 0px var(--pixel-danger-light),
+    4px 4px 0px rgba(0, 0, 0, 0.4);
+}
+
+.secondary {
+  background-color: var(--pixel-surface);
+  color: var(--pixel-text);
+  box-shadow:
+    inset -2px -2px 0px var(--pixel-bg),
+    inset 2px 2px 0px var(--pixel-surface-hover),
+    4px 4px 0px rgba(0, 0, 0, 0.4);
+}
+
+.ghost {
+  background-color: transparent;
+  color: var(--pixel-text);
+  box-shadow: none;
+}
+
+.ghost:hover {
+  background-color: var(--pixel-surface);
+}
+
+/* Sizes */
+.small {
+  font-size: var(--font-size-xs);
+  padding: 4px 8px;
+}
+
+.large {
+  font-size: var(--font-size-base);
+  padding: 12px 24px;
+}
+
+.fullWidth {
+  width: 100%;
+}

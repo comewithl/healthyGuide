@@ -1,0 +1,45 @@
+.pixelCard {
+  background-color: var(--pixel-surface);
+  padding: 16px;
+  position: relative;
+
+  /* Pixel border */
+  box-shadow:
+    inset -2px -2px 0px var(--pixel-bg),
+    inset 2px 2px 0px var(--pixel-surface-hover),
+    4px 4px 0px rgba(0, 0, 0, 0.3);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--pixel-bg);
+}
+
+.title {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-sm);
+  color: var(--pixel-primary-bright);
+  text-transform: uppercase;
+}
+
+.body {
+  font-size: var(--font-size-xs);
+  line-height: 1.8;
+}
+
+/* Variants */
+.highlighted {
+  box-shadow:
+    inset -2px -2px 0px var(--pixel-bg),
+    inset 2px 2px 0px var(--pixel-primary),
+    0 0 8px rgba(139, 172, 15, 0.3),
+    4px 4px 0px rgba(0, 0, 0, 0.3);
+}
+
+.compact {
+  padding: 8px;
+}

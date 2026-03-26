@@ -1,0 +1,109 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.topSection {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.mascotArea {
+  flex-shrink: 0;
+}
+
+.statusArea {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scoreDisplay {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-2xl);
+  color: var(--pixel-primary-bright);
+  text-align: center;
+  text-shadow: 0 0 8px rgba(139, 172, 15, 0.4);
+}
+
+.scoreLabel {
+  font-size: var(--font-size-xs);
+  color: var(--pixel-text-dim);
+  text-align: center;
+  margin-top: 2px;
+}
+
+.cameraSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cameraStatus {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-xs);
+  color: var(--pixel-text-dim);
+  text-align: center;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metricLabel {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-xs);
+  color: var(--pixel-text-dim);
+}
+
+.metricValue {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-sm);
+}
+
+.good { color: var(--pixel-success-light); }
+.warning { color: var(--pixel-warning-light); }
+.poor { color: var(--pixel-danger-light); }
+
+.timerSection {
+  text-align: center;
+}
+
+.timerDisplay {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-xl);
+  color: var(--pixel-text);
+  letter-spacing: 2px;
+}
+
+.timerLabel {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-xs);
+  color: var(--pixel-text-dim);
+  margin-top: 4px;
+}
+
+.actionsRow {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.bottomSection {
+  margin-top: auto;
+}

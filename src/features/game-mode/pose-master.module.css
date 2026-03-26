@@ -1,0 +1,143 @@
+.poseMaster {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px;
+  gap: 16px;
+  font-family: var(--font-pixel);
+  color: var(--pixel-text);
+}
+
+.gameTitle {
+  font-size: var(--font-size-lg);
+  color: var(--pixel-primary-bright);
+  text-align: center;
+  text-shadow: 0 0 8px rgba(139, 172, 15, 0.4);
+}
+
+.gameHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.timerBadge {
+  font-size: var(--font-size-lg);
+  color: var(--pixel-warning-light);
+  min-width: 36px;
+  text-align: center;
+}
+
+.readyScreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex: 1;
+}
+
+.instructions {
+  font-size: var(--font-size-xs);
+  color: var(--pixel-text-dim);
+  text-align: center;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+.challengeCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 16px;
+  background: var(--pixel-surface);
+  border: 2px solid var(--pixel-surface-hover);
+  text-align: center;
+  transition: none;
+}
+
+.challengeCard.detected {
+  border-color: var(--pixel-success);
+  background: var(--pixel-bg-alt);
+  box-shadow: 0 0 12px rgba(15, 172, 15, 0.3);
+}
+
+.challengeIcon {
+  font-size: var(--font-size-3xl);
+  color: var(--pixel-primary-bright);
+  letter-spacing: 4px;
+}
+
+.challengeLabel {
+  font-size: var(--font-size-base);
+  color: var(--pixel-text-bright);
+}
+
+.challengeHint {
+  font-size: var(--font-size-xs);
+  color: var(--pixel-text-dim);
+  animation: pulse-pixel 1s step-end infinite;
+}
+
+@keyframes pulse-pixel {
+  50% { opacity: 0.5; }
+}
+
+.holdBar {
+  padding: 0 8px;
+}
+
+.scoreRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-sm);
+  padding: 0 8px;
+  color: var(--pixel-text-dim);
+}
+
+.progressDots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 0;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: var(--pixel-surface);
+  border: 1px solid var(--pixel-surface-hover);
+}
+
+.dotDone {
+  background: var(--pixel-success);
+  border-color: var(--pixel-success);
+}
+
+.dotCurrent {
+  background: var(--pixel-warning);
+  border-color: var(--pixel-warning-light);
+  animation: pulse-pixel 0.8s step-end infinite;
+}
+
+.resultTitle {
+  font-size: var(--font-size-xl);
+  color: var(--pixel-primary-bright);
+  text-shadow: 0 0 8px rgba(139, 172, 15, 0.4);
+}
+
+.resultScore {
+  font-size: var(--font-size-3xl);
+  color: var(--pixel-text-bright);
+}
+
+.resultDetail {
+  font-size: var(--font-size-xs);
+  color: var(--pixel-text-dim);
+}
+
+.resultXp {
+  font-size: var(--font-size-sm);
+  color: var(--pixel-success-light);
+}

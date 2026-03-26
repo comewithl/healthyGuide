@@ -1,0 +1,87 @@
+/* ========================================
+   Global Styles - HealthyGuide
+   ======================================== */
+
+@import './fonts.css';
+@import './pixel-theme.css';
+@import './animations.css';
+
+/* Reset */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Disable smooth scrolling for pixel feel */
+html {
+  scroll-behavior: auto;
+  image-rendering: pixelated;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+}
+
+body {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-base);
+  color: var(--pixel-text);
+  background-color: var(--pixel-bg);
+  line-height: 1.6;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Scrollbar pixel style */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pixel-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pixel-surface);
+  border: 2px solid var(--pixel-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pixel-surface-hover);
+}
+
+/* Selection color */
+::selection {
+  background-color: var(--pixel-primary);
+  color: var(--pixel-bg);
+}
+
+/* Focus outline pixel style */
+:focus-visible {
+  outline: 2px solid var(--pixel-primary-bright);
+  outline-offset: 2px;
+}
+
+/* Links */
+a {
+  color: var(--pixel-primary-bright);
+  text-decoration: none;
+}
+
+a:hover {
+  text-shadow: 0 0 4px var(--pixel-primary);
+}
+
+/* Disable image dragging */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}

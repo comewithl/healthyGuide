@@ -1,0 +1,120 @@
+.statsPage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.title {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-lg);
+  color: var(--pixel-primary-bright);
+}
+
+.todaySummary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  background-color: var(--pixel-bg);
+}
+
+.statLabel {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-xs);
+  color: var(--pixel-text-dim);
+}
+
+.statValue {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-sm);
+  color: var(--pixel-primary-bright);
+}
+
+.chartArea {
+  width: 100%;
+  height: 120px;
+  background-color: var(--pixel-bg);
+  position: relative;
+  box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.3);
+}
+
+.chartCanvas {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.achievementsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.achievementItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.achievementIcon {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-lg);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--pixel-bg);
+}
+
+.unlocked {
+  color: var(--pixel-primary-bright);
+  text-shadow: 0 0 4px rgba(139, 172, 15, 0.5);
+}
+
+.locked {
+  color: var(--pixel-text-dim);
+  opacity: 0.4;
+}
+
+.achievementName {
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  color: var(--pixel-text-dim);
+  line-height: 1.4;
+}
+
+.streakDisplay {
+  text-align: center;
+}
+
+.streakNumber {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-2xl);
+  color: var(--pixel-primary-bright);
+  text-shadow: 0 0 8px rgba(139, 172, 15, 0.4);
+}
+
+.streakLabel {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-xs);
+  color: var(--pixel-text-dim);
+}

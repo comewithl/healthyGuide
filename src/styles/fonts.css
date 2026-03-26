@@ -1,0 +1,16 @@
+/* Press Start 2P - Google Fonts pixel font */
+@font-face {
+  font-family: 'Press Start 2P';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/pressstart2p/v15/e3t4euO8T-267oIAQAu6jDQyK3nVivM.woff2') format('woff2');
+}
+
+/* Fallback pixel font using system monospace */
+@font-face {
+  font-family: 'PixelFallback';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Courier New'), local('Monaco'), local('monospace');
+}

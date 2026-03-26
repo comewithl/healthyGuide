@@ -1,0 +1,208 @@
+/* ========================================
+   Pixel Theme - Game Boy Inspired
+   ======================================== */
+
+:root,
+[data-theme="gameboy-green"] {
+  /* Game Boy Color Palette */
+  --gb-darkest: #0f380f;
+  --gb-dark: #306230;
+  --gb-light: #8bac0f;
+  --gb-lightest: #9bbc0f;
+
+  /* Extended palette */
+  --pixel-bg: #0f380f;
+  --pixel-bg-alt: #1a4a1a;
+  --pixel-surface: #306230;
+  --pixel-surface-hover: #3a7a3a;
+  --pixel-primary: #8bac0f;
+  --pixel-primary-bright: #9bbc0f;
+  --pixel-text: #9bbc0f;
+  --pixel-text-dim: #6b8c0f;
+  --pixel-text-bright: #c8e84f;
+  --pixel-danger: #ac0f0f;
+  --pixel-danger-light: #cc3333;
+  --pixel-warning: #ac8b0f;
+  --pixel-warning-light: #ccaa33;
+  --pixel-success: #0fac0f;
+  --pixel-success-light: #33cc33;
+}
+
+/* Game Boy Gray (DMG) */
+[data-theme="gameboy-gray"] {
+  --gb-darkest: #1b1b1b;
+  --gb-dark: #555555;
+  --gb-light: #a8a8a8;
+  --gb-lightest: #d0d0d0;
+
+  --pixel-bg: #1b1b1b;
+  --pixel-bg-alt: #2a2a2a;
+  --pixel-surface: #3a3a3a;
+  --pixel-surface-hover: #4a4a4a;
+  --pixel-primary: #a8a8a8;
+  --pixel-primary-bright: #d0d0d0;
+  --pixel-text: #d0d0d0;
+  --pixel-text-dim: #888888;
+  --pixel-text-bright: #f0f0f0;
+  --pixel-danger: #cc4444;
+  --pixel-danger-light: #ee6666;
+  --pixel-warning: #ccaa44;
+  --pixel-warning-light: #eebb66;
+  --pixel-success: #44cc44;
+  --pixel-success-light: #66ee66;
+}
+
+/* NES Dark */
+[data-theme="nes-dark"] {
+  --gb-darkest: #0c0c1e;
+  --gb-dark: #2c2c54;
+  --gb-light: #6c5ce7;
+  --gb-lightest: #a29bfe;
+
+  --pixel-bg: #0c0c1e;
+  --pixel-bg-alt: #161638;
+  --pixel-surface: #2c2c54;
+  --pixel-surface-hover: #3c3c6e;
+  --pixel-primary: #6c5ce7;
+  --pixel-primary-bright: #a29bfe;
+  --pixel-text: #a29bfe;
+  --pixel-text-dim: #7c6cf7;
+  --pixel-text-bright: #ddd6fe;
+  --pixel-danger: #ff4757;
+  --pixel-danger-light: #ff6b81;
+  --pixel-warning: #ffa502;
+  --pixel-warning-light: #ffbe33;
+  --pixel-success: #2ed573;
+  --pixel-success-light: #55efc4;
+}
+
+/* SNES Pastel */
+[data-theme="snes-pastel"] {
+  --gb-darkest: #2d3436;
+  --gb-dark: #636e72;
+  --gb-light: #fab1a0;
+  --gb-lightest: #ffeaa7;
+
+  --pixel-bg: #2d3436;
+  --pixel-bg-alt: #3d4446;
+  --pixel-surface: #4a5568;
+  --pixel-surface-hover: #5a6578;
+  --pixel-primary: #fab1a0;
+  --pixel-primary-bright: #ffeaa7;
+  --pixel-text: #ffeaa7;
+  --pixel-text-dim: #dbc99a;
+  --pixel-text-bright: #fffde7;
+  --pixel-danger: #ff7675;
+  --pixel-danger-light: #ff9999;
+  --pixel-warning: #fdcb6e;
+  --pixel-warning-light: #fde88a;
+  --pixel-success: #55efc4;
+  --pixel-success-light: #81f5d8;
+}
+
+/* Cyber Mint */
+[data-theme="cyber-mint"] {
+  --gb-darkest: #0a1a1a;
+  --gb-dark: #1a3a3a;
+  --gb-light: #00e5a0;
+  --gb-lightest: #5cffca;
+
+  --pixel-bg: #0a1a1a;
+  --pixel-bg-alt: #0f2626;
+  --pixel-surface: #1a3a3a;
+  --pixel-surface-hover: #245050;
+  --pixel-primary: #00e5a0;
+  --pixel-primary-bright: #5cffca;
+  --pixel-text: #5cffca;
+  --pixel-text-dim: #2eb888;
+  --pixel-text-bright: #b0ffe6;
+  --pixel-danger: #ff4d6a;
+  --pixel-danger-light: #ff7a93;
+  --pixel-warning: #ffc44d;
+  --pixel-warning-light: #ffd97a;
+  --pixel-success: #00e57a;
+  --pixel-success-light: #5cffb0;
+}
+
+:root {
+  /* Sizing */
+  --pixel-unit: 4px;
+  --pixel-border: 2px;
+  --pixel-radius: 0px;
+
+  /* Typography */
+  --font-pixel: 'Press Start 2P', 'PixelFallback', monospace;
+  --font-size-xs: 8px;
+  --font-size-sm: 10px;
+  --font-size-base: 12px;
+  --font-size-lg: 14px;
+  --font-size-xl: 16px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+
+  /* Shadows (pixel-perfect) */
+  --pixel-shadow: 4px 4px 0px rgba(0, 0, 0, 0.5);
+  --pixel-shadow-sm: 2px 2px 0px rgba(0, 0, 0, 0.5);
+  --pixel-shadow-inset: inset 2px 2px 0px rgba(0, 0, 0, 0.3);
+
+  /* Animation */
+  --pixel-transition: none; /* Pixel art = no smooth transitions */
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-overlay: 10;
+  --z-modal: 100;
+  --z-notification: 200;
+  --z-scanline: 999;
+}
+
+/* Pixel-perfect border mixin via box-shadow */
+/* Usage: apply class .pixel-border */
+.pixel-border {
+  box-shadow:
+    /* top */ 0 calc(-1 * var(--pixel-border)) 0 0 var(--pixel-primary),
+    /* right */ var(--pixel-border) 0 0 0 var(--pixel-primary),
+    /* bottom */ 0 var(--pixel-border) 0 0 var(--pixel-primary),
+    /* left */ calc(-1 * var(--pixel-border)) 0 0 0 var(--pixel-primary);
+}
+
+.pixel-border-dark {
+  box-shadow:
+    0 calc(-1 * var(--pixel-border)) 0 0 var(--gb-dark),
+    var(--pixel-border) 0 0 0 var(--gb-dark),
+    0 var(--pixel-border) 0 0 var(--gb-dark),
+    calc(-1 * var(--pixel-border)) 0 0 0 var(--gb-dark);
+}
+
+/* CRT Scanline Effect */
+.crt-effect {
+  position: relative;
+}
+
+.crt-effect::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--z-scanline);
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+}
+
+/* CRT screen curvature */
+.crt-screen {
+  text-shadow: 0 0 2px var(--pixel-primary);
+}
+
+/* Pixel text glow */
+.text-glow {
+  text-shadow: 0 0 4px var(--pixel-primary), 0 0 8px rgba(139, 172, 15, 0.3);
+}
