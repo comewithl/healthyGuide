@@ -9,7 +9,7 @@ interface PostureStore {
   readonly isPersonPresent: boolean;
   readonly currentAnalysis: PostureAnalysis | null;
   readonly history: readonly PostureAnalysis[];
-  readonly consecutivePoorSeconds: number;
+  readonly consecutiveBadSeconds: number;  // counts both poor AND warning seconds
   readonly consecutiveGoodSeconds: number;
   readonly mascotState: MascotState;
 
@@ -21,15 +21,10 @@ interface PostureStore {
   readonly setMascotState: (state: MascotState) => void;
 }
 
-function deriveMascotState(
-  level: PostureLevel,
-  goodSeconds: number,
-  poorSeconds: number,
-): MascotState {
-  if (poorSeconds >= TIMING.poorPostureAlertSeconds) return 'slouching';
-  if (level === 'poor' || level === 'warning') return 'warning';
-  if (goodSeconds >= TIMING.goodPostureRewardMinutes * 60) return 'happy';
-  return 'idle';
+function deriveMascotState(level: PostureLevel, goodSeconds: number, badSeconds: number): MascotState {
+  if (badSeconds >= TIMING.poorPostureAlertSeconds) return 'slouching';
+  if (level === 'good' && goodSeconds >= TIMING.goodPostureRewardMinutes * 60) return 'happy';
+  return level === 'good' ? 'idle' : 'warning';
 }
 
 export const usePostureStore = create<PostureStore>((set) => ({
@@ -37,7 +32,7 @@ export const usePostureStore = create<PostureStore>((set) => ({
   isPersonPresent: true,
   currentAnalysis: null,
   history: [],
-  consecutivePoorSeconds: 0,
+  consecutiveBadSeconds: 0,
   consecutiveGoodSeconds: 0,
   mascotState: 'idle',
 
@@ -53,21 +48,20 @@ export const usePostureStore = create<PostureStore>((set) => ({
 
   updateAnalysis: (analysis) =>
     set((state) => {
-      const isPoor = analysis.overallLevel === 'poor';
       const isGood = analysis.overallLevel === 'good';
+      const isBad = analysis.overallLevel === 'poor' || analysis.overallLevel === 'warning';
 
-      const newPoorSeconds = isPoor ? state.consecutivePoorSeconds + 1 : 0;
+      const newBadSeconds = isBad ? state.consecutiveBadSeconds + 1 : 0;
       const newGoodSeconds = isGood ? state.consecutiveGoodSeconds + 1 : 0;
-      const mascotState = deriveMascotState(analysis.overallLevel, newGoodSeconds, newPoorSeconds);
+      const mascotState = deriveMascotState(analysis.overallLevel, newGoodSeconds, newBadSeconds);
 
-      // Keep last 100 entries
       const newHistory = [...state.history, analysis].slice(-100);
 
       return {
         ...state,
         currentAnalysis: analysis,
         history: newHistory,
-        consecutivePoorSeconds: newPoorSeconds,
+        consecutiveBadSeconds: newBadSeconds,
         consecutiveGoodSeconds: newGoodSeconds,
         mascotState,
       };
@@ -76,7 +70,7 @@ export const usePostureStore = create<PostureStore>((set) => ({
   resetCounters: () =>
     set((state) => ({
       ...state,
-      consecutivePoorSeconds: 0,
+      consecutiveBadSeconds: 0,
       consecutiveGoodSeconds: 0,
     })),
 

@@ -2,9 +2,9 @@ import type { AppSettings, GameInfo } from '@/types';
 
 /** Posture detection thresholds */
 export const POSTURE_THRESHOLDS = {
-  headTilt: { good: 15, warning: 25 },
-  shoulderSymmetry: { good: 0.03, warning: 0.06 },
-  trunkLean: { good: 10, warning: 20 },
+  headTilt: { good: 22, warning: 38 },
+  shoulderSymmetry: { good: 0.06, warning: 0.12 },
+  trunkLean: { good: 18, warning: 35 },
 } as const;
 
 /** Posture scoring weights */
@@ -24,7 +24,7 @@ export const CAMERA_CONFIG = {
 
 /** Timing constants */
 export const TIMING = {
-  poorPostureAlertSeconds: 30,
+  poorPostureAlertSeconds: 10,
   goodPostureRewardMinutes: 5,
   defaultSittingReminderMinutes: 45,
   waterReminderMinutes: 60,

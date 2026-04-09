@@ -13,6 +13,7 @@ import { useSettingsStore } from '@/stores/settings-store';
 import { useCamera } from '@/hooks/use-camera';
 import { usePostureDetection } from '@/features/posture-detection';
 import { useI18n } from '@/hooks/use-i18n';
+import { useDesktopNotification } from '@/hooks/use-desktop-notification';
 import type { PostureLevel } from '@/types';
 import styles from './dashboard.module.css';
 
@@ -38,9 +39,10 @@ export function Dashboard({ onNavigate }: DashboardProps) {
   const { progress } = useGameStore();
   const useAvatar = useSettingsStore((s) => s.settings.useVirtualAvatar);
   const { t } = useI18n();
+  const { send: sendDesktopNotification } = useDesktopNotification();
 
   // Posture detection pipeline
-  const { isReady: isWorkerReady, error: detectionError, fps } = usePostureDetection({
+  const { isReady: isWorkerReady, isPersonPresent, error: detectionError, fps } = usePostureDetection({
     stream,
     enabled: isDetecting && isActive,
   });
@@ -98,6 +100,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
           <PixelAvatar
             analysis={currentAnalysis}
             isActive={isActive && isDetecting}
+            isPersonPresent={isPersonPresent}
             width={280}
             height={210}
           />
@@ -174,6 +177,9 @@ export function Dashboard({ onNavigate }: DashboardProps) {
         </PixelButton>
         <PixelButton onClick={() => onNavigate('games')} variant="secondary" size="small">
           {t('dash.games')}
+        </PixelButton>
+        <PixelButton onClick={() => sendDesktopNotification('HealthyGuide', 'Desktop notification test! 你看到了吗?')} variant="secondary" size="small">
+          测试通知
         </PixelButton>
       </div>
 

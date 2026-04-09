@@ -11,9 +11,11 @@ import { usePostureStore } from '@/stores/posture-store';
 import { useTimerStore } from '@/stores/timer-store';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/hooks/use-i18n';
+import { useDesktopNotification } from '@/hooks/use-desktop-notification';
 import { TIMING } from '@/utils/constants';
 import type { GameId } from '@/types';
 import styles from './App.module.css';
+import { isPermissionGranted, requestPermission } from '@tauri-apps/plugin-notification';
 
 type Page = 'dashboard' | 'games' | 'stats' | 'settings';
 
@@ -30,32 +32,29 @@ export function App() {
   const [notifications, setNotifications] = useState<PixelNotificationData[]>([]);
 
   const { startGame, isPlaying, checkDailyLogin } = useGameStore();
-  const { consecutivePoorSeconds, mascotState } = usePostureStore();
+  const { consecutiveBadSeconds, mascotState } = usePostureStore();
   const { showBreakReminder } = useTimerStore();
+  const { send: sendDesktopNotification } = useDesktopNotification();
 
   // Apply theme to DOM
   useTheme();
 
   const { t } = useI18n();
 
+  // Request notification permission on mount
+  useEffect(() => {
+    (async () => {
+      const granted = await isPermissionGranted();
+      if (!granted) {
+        await requestPermission();
+      }
+    })();
+  }, []);
+
   // Daily login check
   useEffect(() => {
     checkDailyLogin();
   }, [checkDailyLogin]);
-
-  // Posture alert notification
-  useEffect(() => {
-    if (consecutivePoorSeconds >= TIMING.poorPostureAlertSeconds && mascotState === 'slouching') {
-      addNotification('warning', t('notify.postureAlert'), t('notify.postureAlertMsg'));
-    }
-  }, [consecutivePoorSeconds, mascotState, t]);
-
-  // Break reminder notification
-  useEffect(() => {
-    if (showBreakReminder) {
-      addNotification('alert', t('notify.breakTime'), t('notify.breakTimeMsg'));
-    }
-  }, [showBreakReminder, t]);
 
   const addNotification = useCallback((type: PixelNotificationData['type'], title: string, message: string) => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -65,6 +64,22 @@ export function App() {
   const removeNotification = useCallback((id: string) => {
     setNotifications((prev) => prev.filter((n) => n.id !== id));
   }, []);
+
+  // Posture alert notification (in-app + desktop)
+  useEffect(() => {
+    if (consecutiveBadSeconds >= TIMING.poorPostureAlertSeconds && mascotState === 'slouching') {
+      addNotification('warning', t('notify.postureAlert'), t('notify.postureAlertMsg'));
+      sendDesktopNotification(t('notify.postureAlert'), t('notify.postureAlertMsg'));
+    }
+  }, [consecutiveBadSeconds, mascotState, t, sendDesktopNotification, addNotification]);
+
+  // Break reminder notification
+  useEffect(() => {
+    if (showBreakReminder) {
+      addNotification('alert', t('notify.breakTime'), t('notify.breakTimeMsg'));
+      sendDesktopNotification(t('notify.breakTime'), t('notify.breakTimeMsg'));
+    }
+  }, [showBreakReminder, t, sendDesktopNotification, addNotification]);
 
   const handleStartGame = useCallback((gameId: GameId) => {
     startGame(gameId);
