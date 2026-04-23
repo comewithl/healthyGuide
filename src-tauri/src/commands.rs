@@ -27,10 +27,17 @@ pub async fn show_desktop_notification(
 ) -> Result<(), String> {
     use tauri_plugin_notification::NotificationExt;
 
+    eprintln!("[Notification] Attempting to show: {}", title);
     app.notification()
         .builder()
         .title(&title)
         .body(&body)
+        .sound("default")
         .show()
-        .map_err(|e| e.to_string())
+        .map_err(|e| {
+            eprintln!("[Notification] Error: {}", e);
+            e.to_string()
+        })?;
+    eprintln!("[Notification] Sent successfully: {}", title);
+    Ok(())
 }
